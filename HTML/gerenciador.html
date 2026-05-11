@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Gerenciamento de Tarefas</title>
+  <link rel="stylesheet" href="../CSS/style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+  <h1>Gerenciamento de Tarefas e Orçamento</h1>
+
+  <p class="sub">
+    Organize suas tarefas e calcule o orçamento do projeto
+  </p>
+
+  <div class="grid">
+
+    <!-- FORM -->
+    <div class="card">
+
+      <h2>Adicionar Nova Tarefa</h2>
+
+      <input
+        type="text"
+        id="nome"
+        placeholder="Nome da tarefa"
+      >
+
+      <div class="row">
+
+        <input
+          type="number"
+          id="horas"
+          placeholder="Horas"
+        >
+
+        <input
+          type="number"
+          id="valor"
+          placeholder="R$/hora"
+        >
+
+      </div>
+
+      <!-- DESCONTO -->
+      <input
+        type="number"
+        id="desconto"
+        placeholder="Desconto (%)"
+      >
+
+      <!-- URGÊNCIA -->
+      <select id="urgencia">
+
+        <option value="0">
+          Sem urgência
+        </option>
+
+        <option value="20">
+          Com urgência (+20%)
+        </option>
+
+        <option value="50">
+          Muita urgência (+50%)
+        </option>
+
+      </select>
+
+      <button onclick="addTask()">
+        Adicionar tarefa
+      </button>
+
+    </div>
+
+    <!-- LISTA -->
+    <div class="card">
+
+      <h2>Lista de Tarefas</h2>
+
+      <table>
+
+        <thead>
+
+          <tr>
+            <th>Nome</th>
+            <th>Horas</th>
+            <th>R$/h</th>
+            <th>Desconto</th>
+            <th>Urgência</th>
+            <th>Total</th>
+            <th>Ação</th>
+          </tr>
+
+        </thead>
+
+        <tbody id="lista"></tbody>
+
+      </table>
+
+      <p class="total">
+
+        Total geral:
+        <span id="total">R$ 0,00</span>
+
+      </p>
+
+    </div>
+
+  </div>
+
+  <!-- RESUMO -->
+  <div id="resumo" class="resumo hidden">
+
+    <h2>Resumo da Tarefa</h2>
+
+    <div class="cards-resumo">
+
+      <div>
+        <p>Tarefa</p>
+        <strong id="rTarefas">0</strong>
+      </div>
+
+      <div>
+          <p>Horas</p>
+        <strong id="rHoras">0h</strong>
+      </div>
+
+      <div>
+        <p>Valor/hora</p>
+        <strong id="rMedia">R$ 0</strong>
+      </div>
+
+      <div>
+        <p>Desconto</p>
+        <strong id="rDesconto">0%</strong>
+      </div>
+
+      <div>
+        <p>Urgência</p>
+        <strong id="rUrgencia">Sem urgência</strong>
+      </div>
+
+      <div>
+        <p>Valor Base</p>
+        <strong id="rBase">R$ 0</strong>
+      </div>
+
+      <div>
+        <p>Com Urgência</p>
+        <strong id="rUrgenciaValor">R$ 0</strong>
+      </div>
+
+      <div>
+        <p>Desconto Aplicado</p>
+        <strong id="rDescontoValor">R$ 0</strong>
+      </div>
+
+    </div>
+
+    <div class="big-total">
+
+      R$ <span id="rTotal">0,00</span>
+
+    </div>
+
+    <button onclick="fecharResumo()">
+      Voltar
+    </button>
+
+  </div>
+
+</div>
+
+<script src="../JAVA/script.js"></script>
+
+</body>
+</html>
